@@ -60,32 +60,77 @@ html[data-theme="dark"] {
   --global-hover-color: #9db3e6;
 }
 
-// The profile photo is floated ahead of the page header (see _layouts/about.liquid)
-// so its top edge lines up with the title. Nudge it clear of the fixed navbar.
-.post > .profile.float-right,
-.post > .profile.float-left {
-  margin-top: 0.4rem;
+// Pair the name, bio, and profile photo in a two-column hero on desktop so the
+// portrait stays vertically centered against the header + bio block.
+.about-hero > .about-bio > p:last-child {
+  margin-bottom: 0;
 }
 
-// Below the float breakpoint there is no side-by-side layout, so that same DOM
-// order would stack the photo above the name. Reorder to name -> photo -> bio.
-// (576px is the gem's own breakpoint; floats are ignored on flex items, which is
-// exactly what we want here.)
+.about-hero > .profile {
+  float: none !important;
+  margin: 0;
+
+  .profile-portrait {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 576px) {
+  .about-hero--profile-right,
+  .about-hero--profile-left {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+
+  .about-hero--profile-right {
+    grid-template-columns: minmax(0, 1fr) 23%;
+
+    > .post-header {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    > .about-bio {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    > .profile {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      width: 100%;
+    }
+  }
+
+  .about-hero--profile-left {
+    grid-template-columns: 23% minmax(0, 1fr);
+
+    > .post-header {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    > .about-bio {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    > .profile {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: center;
+      width: 100%;
+    }
+  }
+}
+
+// Keep the mobile portrait compact and centered below the name, rather than
+// letting it stretch across the full screen.
 @media (max-width: 575.98px) {
-  .post-about {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .post-about > .post-header {
-    order: 1;
-  }
-
-  // Keep the mobile portrait compact and centered below the name, rather than
-  // letting it stretch across the full screen.
-  .post-about > .profile.float-right,
-  .post-about > .profile.float-left {
-    order: 2;
+  .about-hero > .profile {
     width: clamp(144px, 42vw, 168px);
     max-width: 100%;
     margin: 0.5rem auto 1.5rem;
@@ -99,18 +144,6 @@ html[data-theme="dark"] {
       object-fit: cover;
       object-position: 50% 35%;
     }
-  }
-
-  .post-about > article {
-    order: 3;
-  }
-}
-
-// The theme sizes the profile photo at 30% of the content width; that reads as
-// oversized next to a short bio. Narrow it (the media query matches the gem's).
-@media (min-width: 576px) {
-  .profile {
-    width: 23%;
   }
 }
 
