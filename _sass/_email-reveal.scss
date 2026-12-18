@@ -1,0 +1,64 @@
+// Navbar email icon: shows the address in a popover instead of mailto:.
+// See assets/js/email-reveal.js.
+.email-reveal {
+  position: relative;
+  display: inline-block;
+}
+
+.email-reveal-popover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.45rem 0.4rem 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background-color: var(--global-bg-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  font-size: var(--type-size-secondary, 0.95rem);
+  line-height: 1.4;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.email-reveal-address {
+  color: var(--global-text-color);
+  font-weight: 500;
+  user-select: all;
+}
+
+.navbar-brand.social .email-reveal-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--type-secondary-color);
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  i {
+    font-size: inherit;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+
+  &.is-copied {
+    color: #1a7f37;
+    border-color: #1a7f37;
+  }
+}
