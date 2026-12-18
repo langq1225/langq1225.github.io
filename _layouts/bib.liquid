@@ -177,6 +177,14 @@
       {% capture entrytype %}{% endcapture %}
     {% endif %}
     {%- comment -%}
+      Local addition: `main_venue = {...}` on a bib entry is shown first on the
+      venue line, before the regular venue (e.g. a main conference acceptance
+      listed ahead of an earlier workshop version).
+    {%- endcomment -%}
+    {% if entry.main_venue %}
+      {% capture entrytype %}<em>{{ entry.main_venue }}</em>{% if entrytype != "" %}; {{ entrytype }}{% endif %}{% endcapture %}
+    {% endif %}
+    {%- comment -%}
       Local addition: `hide_date = {true}` on a bib entry drops the date from the
       venue line. `year` is still needed for the year grouping/headings, which
       already show it right above the entry.
