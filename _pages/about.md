@@ -25,8 +25,8 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a 2nd-year M.S. student at [KAIST](https://www.kaist.ac.kr/en/) [FlexML Lab](https://flexml.kaist.ac.kr), advised by Prof. [Insu Han](https://insuhan.github.io/). Recently, I also work closely with Prof. [Sehoon Kim](https://sehoonkim.org/). Previously, I obtained my B.Eng. in Computer Science and Technology at [Beijing University of Technology](https://english.bjut.edu.cn/).
+I am a 2nd-year M.S. student at [KAIST](https://www.kaist.ac.kr/en/) [FlexML Lab](https://flexml.kaist.ac.kr), advised by Prof. [Insu Han](https://insuhan.github.io/). I also collaborate closely with Prof. [Sehoon Kim](https://sehoonkim.org/). Prior to KAIST, I earned my B.Eng. in Computer Science and Technology from [Beijing University of Technology](https://english.bjut.edu.cn/).
 
-I am interested in making language models more efficient with algorithm-system co-design, and I am recently working on Looped Transformers.
+My research focuses on improving the efficiency of language models through algorithm–system co-design, with a current focus on Looped Transformers.
 
-I enjoy football (Arsenal & Beijing Guoan FC), cooking, video games, movies, reading, and all beautiful stuff.
+Outside of research, I enjoy football (cheering for Arsenal & Beijing Guoan FC), cooking, video games, movies, reading, and all things beautiful.
